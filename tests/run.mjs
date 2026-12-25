@@ -577,6 +577,31 @@ if (process.argv.includes('--blender')) {
   }
 }
 
+await t('new and example: the next command they print works for someone who started with npx', () => {
+  const run = (...a) => spawnSync(process.execPath, [path.join(KIT, 'bin', 'cli.mjs'), ...a], {encoding: 'utf8', cwd: tmp});
+  for (const r of [run('new', 'next-a'), run('example', 'logo-film', '--copy', 'next-b')]) {
+    ok(r.status === 0, r.stderr);
+    ok(/npx github:wonseokjung\/connect-ai-blender render next-/.test(r.stdout) && !/next: connect-ai-blender/.test(r.stdout), r.stdout);
+  }
+});
+await t('demo: run again, it keeps the words you changed', () => {
+  if (process.platform === 'win32') return;
+  const fake = path.join(tmp, 'fake-blender'), d = path.join(tmp, 'demo-kept');
+  fs.writeFileSync(fake, '#!/bin/sh\n[ "$1" = "--version" ] && echo "Blender 5.0.0" && exit 0\nexit 1\n', {mode: 0o755});
+  const run = () => cli(['demo', '--dir', d], {BLENDER: fake, CAB_LOCK: path.join(tmp, 'demo.lock')});
+  run(); const f = path.join(d, 'shot.json'); ok(fs.existsSync(f), 'the demo wrote shot.json');
+  const mine = {...read(f), name: 'my-own-words'}; fs.writeFileSync(f, JSON.stringify(mine));
+  run(); eq(read(f), mine, 'shot.json');
+});
+await t('video settings: an ffmpeg older than 5.1 (Ubuntu 22.04) gets the option it knows', () => {
+  const rate = (label) => BT709_OUT(16, label).slice(-2);
+  eq(rate('ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021'), ['-vsync', 'cfr']);
+  eq(rate('ffmpeg version 5.0.1 Copyright'), ['-vsync', 'cfr']);
+  eq(rate('ffmpeg version 5.1.6-0+deb12u1 Copyright'), ['-fps_mode', 'cfr']);
+  eq(rate('ffmpeg version 9.0.2 Copyright'), ['-fps_mode', 'cfr']);
+  eq(rate('ffmpeg version N-112233-gabcdef Copyright'), ['-fps_mode', 'cfr']);
+});
+
 fs.rmSync(tmp, {recursive: true, force: true});
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
