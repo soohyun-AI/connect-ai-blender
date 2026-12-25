@@ -59,7 +59,7 @@ const numOpt = (n, {min = null, def = null} = {}) => {
 };
 const cmd = flag('help') ? 'help' : (pos[0] || (flag('version') ? 'version' : 'help'));
 const log = (...a) => console.log(...a);
-const RUN = `npx github:${REPO}`;      // how a person runs the kit by hand (it is not on npm)
+const RUN = `npx --allow-git=root github:${REPO}`;      // how a person runs the kit by hand (it is not on npm)
 const version = readJson(path.join(KIT, 'package.json'), {}).version;
 
 const catalog = () => readJson(path.join(KIT, 'catalog', 'catalog.json'), {items: []});

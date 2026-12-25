@@ -336,7 +336,7 @@ await t('install copies a persistent runtime and pins SKILL.md; remove-skill rem
   eq(marker.kit, rtDir, 'marker kit points to persistent runtime');
   ok(fs.existsSync(path.join(rtDir, 'bin', 'cli.mjs')) && fs.existsSync(path.join(rtDir, '.runtime.json')), 'runtime files copied');
   const pinned = fs.readFileSync(path.join(d, 'SKILL.md'), 'utf8');
-  ok(pinned.includes(path.join(rtDir, 'bin', 'cli.mjs').replace(/\\/g, '/')) && pinned.includes('npx github:wonseokjung/connect-ai-blender#'), 'SKILL.md runtime pinned');
+  ok(pinned.includes(path.join(rtDir, 'bin', 'cli.mjs').replace(/\\/g, '/')) && pinned.includes('npx --allow-git=root github:wonseokjung/connect-ai-blender#'), 'SKILL.md runtime pinned');
   fs.mkdirSync(path.join(dir, 'other'), {recursive: true});
   removeSkill({dir, home: fakeHome, env: {}, log: () => {}});
   ok(!fs.existsSync(d) && fs.existsSync(path.join(dir, 'other')), 'remove was wrong');
@@ -581,7 +581,7 @@ await t('new and example: the next command they print works for someone who star
   const run = (...a) => spawnSync(process.execPath, [path.join(KIT, 'bin', 'cli.mjs'), ...a], {encoding: 'utf8', cwd: tmp});
   for (const r of [run('new', 'next-a'), run('example', 'logo-film', '--copy', 'next-b')]) {
     ok(r.status === 0, r.stderr);
-    ok(/npx github:wonseokjung\/connect-ai-blender render next-/.test(r.stdout) && !/next: connect-ai-blender/.test(r.stdout), r.stdout);
+    ok(/npx --allow-git=root github:wonseokjung\/connect-ai-blender render next-/.test(r.stdout) && !/next: connect-ai-blender/.test(r.stdout), r.stdout);
   }
 });
 await t('demo: run again, it keeps the words you changed', () => {
@@ -600,6 +600,18 @@ await t('video settings: an ffmpeg older than 5.1 (Ubuntu 22.04) gets the option
   eq(rate('ffmpeg version 5.1.6-0+deb12u1 Copyright'), ['-fps_mode', 'cfr']);
   eq(rate('ffmpeg version 9.0.2 Copyright'), ['-fps_mode', 'cfr']);
   eq(rate('ffmpeg version N-112233-gabcdef Copyright'), ['-fps_mode', 'cfr']);
+});
+
+await t('every GitHub command we show opens on npm 12 too (--allow-git=root)', () => {
+  const bare = [];
+  const look = (d) => { for (const e of fs.readdirSync(d, {withFileTypes: true})) {
+    const f = path.join(d, e.name);
+    if (/^(\.|node_modules$|tests$|CHANGELOG)/.test(e.name)) continue;
+    if (e.isDirectory()) look(f);
+    else if (/\.(md|mjs|js|json|html)$/.test(e.name) && /npx(<\/i>|\.cmd)?( -y| --yes)? github:/.test(fs.readFileSync(f, 'utf8'))) bare.push(path.relative(KIT, f));
+  } };
+  look(KIT);
+  eq(bare.join(', '), '');
 });
 
 fs.rmSync(tmp, {recursive: true, force: true});
