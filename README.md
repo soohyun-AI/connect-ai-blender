@@ -16,6 +16,8 @@ npx github:wonseokjung/connect-ai-blender install   # teach your AI agent + inst
 npx github:wonseokjung/connect-ai-blender demo      # render the logo shot as a quick draft
 ```
 
+This line downloads from GitHub, so it needs [Git](https://git-scm.com). If npm 12 answers `EALLOWGIT`, allow this one download: `npx --allow-git=root github:wonseokjung/connect-ai-blender install`.
+
 ```mermaid
 flowchart LR
   A["what you say<br/>'gold 3D logo on a black mirror floor,<br/>camera pushing in'"] --> S

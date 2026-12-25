@@ -7,7 +7,7 @@ description: The AI Blender Agent of CONNECT AI LAB (connect-ai-blender). Turn o
 
 Every request ends in a VIDEO. You find the best base for the sentence, turn it into `shot.json` (plus a `scene.py` when the scene is more than a few recipes), validate it, render it with Blender in the background in 16:9 and 9:16, read the check, fix until it passes, and credit what you built on.
 <!-- connect-ai-blender:runtime -->
-The kit is at the path in `.connect-ai-blender.json` next to this file (`bin` / `kit`). Run its CLI with `node <kit>/bin/cli.mjs`, or fallback to `npx github:wonseokjung/connect-ai-blender`.
+The kit is at the path in `.connect-ai-blender.json` next to this file (`bin` / `kit`). Run its CLI with `node <kit>/bin/cli.mjs`, or fallback to `npx github:wonseokjung/connect-ai-blender`. If npm 12 answers `EALLOWGIT`, run it as `npx --allow-git=root github:wonseokjung/connect-ai-blender`.
 <!-- /connect-ai-blender:runtime -->
 
 <!-- connect-ai-lab:brand -->

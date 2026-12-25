@@ -16,6 +16,8 @@ npx github:wonseokjung/connect-ai-blender install   # AI 에이전트 설치 + �
 npx github:wonseokjung/connect-ai-blender demo      # 로고 숏을 빠른 초안으로 렌더
 ```
 
+GitHub에서 바로 내려받는 명령이라 [Git](https://git-scm.com)이 깔려 있어야 해요. npm 12에서 `EALLOWGIT` 오류가 나오면 이 한 번만 허용해 주세요: `npx --allow-git=root github:wonseokjung/connect-ai-blender install`
+
 숏 하나는 레시피 목록이에요. 한 줄을 바꾸면 장면의 그 부분만 바뀝니다.
 
 ```json
