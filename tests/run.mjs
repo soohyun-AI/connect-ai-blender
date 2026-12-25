@@ -584,6 +584,16 @@ await t('new and example: the next command they print works for someone who star
     ok(/npx --allow-git=root github:wonseokjung\/connect-ai-blender render next-/.test(r.stdout) && !/next: connect-ai-blender/.test(r.stdout), r.stdout);
   }
 });
+await t('new and example with a space in the folder name: the command they print works as it is copied', () => {
+  if (process.platform === 'win32') return;
+  const CLI = path.join(KIT, 'bin', 'cli.mjs'), run = (...a) => spawnSync(process.execPath, [CLI, ...a], {encoding: 'utf8', cwd: tmp});
+  for (const [r, name] of [[run('new', 'my shop'), 'my shop'], [run('example', 'logo-film', '--copy', "Kim's film"), "Kim's film"]]) {
+    ok(r.status === 0, r.stderr);
+    const c = r.stdout.match(/next: npx \S+ github:\S+ render (.*) --draft/);      // render needs Blender: the same words after validate
+    const v = spawnSync('/bin/sh', ['-c', `"$NODE" "$CLI" validate ${c[1]}`], {encoding: 'utf8', cwd: tmp, env: {...process.env, NODE: process.execPath, CLI}});
+    ok(v.status === 0 && /VALID/.test(v.stdout), `${name}: ${c[0]} -> ${v.stdout}${v.stderr}`);
+  }
+});
 await t('demo: run again, it keeps the words you changed', () => {
   if (process.platform === 'win32') return;
   const fake = path.join(tmp, 'fake-blender'), d = path.join(tmp, 'demo-kept');
