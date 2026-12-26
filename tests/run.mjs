@@ -336,7 +336,7 @@ await t('install copies a persistent runtime and pins SKILL.md; remove-skill rem
   eq(marker.kit, rtDir, 'marker kit points to persistent runtime');
   ok(fs.existsSync(path.join(rtDir, 'bin', 'cli.mjs')) && fs.existsSync(path.join(rtDir, '.runtime.json')), 'runtime files copied');
   const pinned = fs.readFileSync(path.join(d, 'SKILL.md'), 'utf8');
-  ok(pinned.includes(path.join(rtDir, 'bin', 'cli.mjs').replace(/\\/g, '/')) && pinned.includes('npx github:wonseokjung/connect-ai-blender#'), 'SKILL.md runtime pinned');
+  ok(pinned.includes(path.join(rtDir, 'bin', 'cli.mjs').replace(/\\/g, '/')) && pinned.includes('npx --allow-git=root github:wonseokjung/connect-ai-blender#'), 'SKILL.md runtime pinned');
   fs.mkdirSync(path.join(dir, 'other'), {recursive: true});
   removeSkill({dir, home: fakeHome, env: {}, log: () => {}});
   ok(!fs.existsSync(d) && fs.existsSync(path.join(dir, 'other')), 'remove was wrong');
@@ -576,6 +576,53 @@ if (process.argv.includes('--blender')) {
     });
   }
 }
+
+await t('new and example: the next command they print works for someone who started with npx', () => {
+  const run = (...a) => spawnSync(process.execPath, [path.join(KIT, 'bin', 'cli.mjs'), ...a], {encoding: 'utf8', cwd: tmp});
+  for (const r of [run('new', 'next-a'), run('example', 'logo-film', '--copy', 'next-b')]) {
+    ok(r.status === 0, r.stderr);
+    ok(/npx --allow-git=root github:wonseokjung\/connect-ai-blender render next-/.test(r.stdout) && !/next: connect-ai-blender/.test(r.stdout), r.stdout);
+  }
+});
+await t('new and example with a space in the folder name: the command they print works as it is copied', () => {
+  if (process.platform === 'win32') return;
+  const CLI = path.join(KIT, 'bin', 'cli.mjs'), run = (...a) => spawnSync(process.execPath, [CLI, ...a], {encoding: 'utf8', cwd: tmp});
+  for (const [r, name] of [[run('new', 'my shop'), 'my shop'], [run('example', 'logo-film', '--copy', "Kim's film"), "Kim's film"]]) {
+    ok(r.status === 0, r.stderr);
+    const c = r.stdout.match(/next: npx \S+ github:\S+ render (.*) --draft/);      // render needs Blender: the same words after validate
+    const v = spawnSync('/bin/sh', ['-c', `"$NODE" "$CLI" validate ${c[1]}`], {encoding: 'utf8', cwd: tmp, env: {...process.env, NODE: process.execPath, CLI}});
+    ok(v.status === 0 && /VALID/.test(v.stdout), `${name}: ${c[0]} -> ${v.stdout}${v.stderr}`);
+  }
+});
+await t('demo: run again, it keeps the words you changed', () => {
+  if (process.platform === 'win32') return;
+  const fake = path.join(tmp, 'fake-blender'), d = path.join(tmp, 'demo-kept');
+  fs.writeFileSync(fake, '#!/bin/sh\n[ "$1" = "--version" ] && echo "Blender 5.0.0" && exit 0\nexit 1\n', {mode: 0o755});
+  const run = () => cli(['demo', '--dir', d], {BLENDER: fake, CAB_LOCK: path.join(tmp, 'demo.lock')});
+  run(); const f = path.join(d, 'shot.json'); ok(fs.existsSync(f), 'the demo wrote shot.json');
+  const mine = {...read(f), name: 'my-own-words'}; fs.writeFileSync(f, JSON.stringify(mine));
+  run(); eq(read(f), mine, 'shot.json');
+});
+await t('video settings: an ffmpeg older than 5.1 (Ubuntu 22.04) gets the option it knows', () => {
+  const rate = (label) => BT709_OUT(16, label).slice(-2);
+  eq(rate('ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021'), ['-vsync', 'cfr']);
+  eq(rate('ffmpeg version 5.0.1 Copyright'), ['-vsync', 'cfr']);
+  eq(rate('ffmpeg version 5.1.6-0+deb12u1 Copyright'), ['-fps_mode', 'cfr']);
+  eq(rate('ffmpeg version 9.0.2 Copyright'), ['-fps_mode', 'cfr']);
+  eq(rate('ffmpeg version N-112233-gabcdef Copyright'), ['-fps_mode', 'cfr']);
+});
+
+await t('every GitHub command we show opens on npm 12 too (--allow-git=root)', () => {
+  const bare = [];
+  const look = (d) => { for (const e of fs.readdirSync(d, {withFileTypes: true})) {
+    const f = path.join(d, e.name);
+    if (/^(\.|node_modules$|tests$|CHANGELOG)/.test(e.name)) continue;
+    if (e.isDirectory()) look(f);
+    else if (/\.(md|mjs|js|json|html)$/.test(e.name) && /npx(<\/i>|\.cmd)?( -y| --yes)? github:/.test(fs.readFileSync(f, 'utf8'))) bare.push(path.relative(KIT, f));
+  } };
+  look(KIT);
+  eq(bare.join(', '), '');
+});
 
 fs.rmSync(tmp, {recursive: true, force: true});
 console.log(`\n${pass} passed, ${fail} failed`);

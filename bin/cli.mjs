@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {KIT, KIT_NAME, findBlender, needBlender, runBlender, withLock, lockPath, TESTED_BLENDER} from '../lib/blender.mjs';
+import {KIT, KIT_NAME, REPO, findBlender, needBlender, runBlender, withLock, lockPath, TESTED_BLENDER} from '../lib/blender.mjs';
 import {findFfmpeg} from '../lib/ffmpeg.mjs';
 import {resolveShot, renderShot, plateShot, readJson, writeJson} from '../lib/pipeline.mjs';
 import {check, report, loadFacts} from '../lib/check.mjs';
@@ -59,6 +59,9 @@ const numOpt = (n, {min = null, def = null} = {}) => {
 };
 const cmd = flag('help') ? 'help' : (pos[0] || (flag('version') ? 'version' : 'help'));
 const log = (...a) => console.log(...a);
+const RUN = `npx --allow-git=root github:${REPO}`;      // how a person runs the kit by hand (it is not on npm)
+// a folder name inside a command we print: quoted when it has a space, so the command works as it is copied
+const arg = (f) => (/^[\p{L}\p{M}\p{N}_@%+=:,./-]+$/u.test(f) ? f : process.platform === 'win32' ? `"${f}"` : `'${f.replace(/'/g, `'\\''`)}'`);
 const version = readJson(path.join(KIT, 'package.json'), {}).version;
 
 const catalog = () => readJson(path.join(KIT, 'catalog', 'catalog.json'), {items: []});
@@ -221,7 +224,7 @@ async function main() {
         const sp = path.join(srcDir, f);
         if (fs.statSync(sp).isFile()) { fs.copyFileSync(sp, path.join(dir, f)); copied.push(f); }
       }
-      log(`  made ${path.join(name, 'shot.json')}${copied.length ? ` (+ ${copied.join(', ')})` : ''} (copied from the ${from} example)\n  next: ${KIT_NAME} render ${name} --draft`);
+      log(`  made ${path.join(name, 'shot.json')}${copied.length ? ` (+ ${copied.join(', ')})` : ''} (copied from the ${from} example)\n  next: ${RUN} render ${arg(name)} --draft`);
       break;
     }
     case 'render': {
@@ -317,7 +320,7 @@ async function main() {
       if (!ex) throw new Error(`No example "${pos[1] || ''}". Run "examples" to see them: ${listExamples().map((e) => e.name).join(', ')}`);
       if (opt('copy')) {
         const d = copyExample(ex, opt('copy'));
-        log(`  copied ${ex.folder} to ${d}\n  next: ${KIT_NAME} render ${path.relative(process.cwd(), d) || '.'} --draft`);
+        log(`  copied ${ex.folder} to ${d}\n  next: ${RUN} render ${arg(path.relative(process.cwd(), d) || '.')} --draft`);
         for (const n of ex.needs) log(`  needs: ${n.file} (${n.license}) from ${n.from}: put it at ${path.join(d, n.file)}`);
         break;
       }
@@ -388,11 +391,11 @@ async function main() {
       const dir = path.resolve(opt('dir', 'cab-demo'));
       const ex = readJson(path.join(KIT, 'shots', 'logo-hero', 'shot.json'));
       ex.name = 'logo-hero';
-      writeJson(path.join(dir, 'shot.json'), ex);
+      if (!fs.existsSync(path.join(dir, 'shot.json'))) writeJson(path.join(dir, 'shot.json'), ex);      // run again: your changes stay
       log(banner());
       log(`demo: the CONNECT AI LAB logo shot, as a quick draft, in ${dir}`);
       printResult(await renderShot(resolveShot(dir), {...renderOpts(), draft: !flag('final')}));
-      log(`  change a word or a colour in ${path.join(dir, 'shot.json')} and run: ${KIT_NAME} render ${path.relative(process.cwd(), dir) || '.'} --draft`);
+      log(`  change a word or a colour in ${path.join(dir, 'shot.json')} and run: ${RUN} render ${arg(path.relative(process.cwd(), dir) || '.')} --draft`);
       break;
     }
     default:

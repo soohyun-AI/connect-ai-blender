@@ -12,9 +12,11 @@
 [![완성 숏 세 개: 로고 인트로, 제품 턴테이블, 내 영상 속 3D 글자](docs/media/hero.webp)](https://wonseokjung.github.io/connect-ai-blender/)
 
 ```bash
-npx github:wonseokjung/connect-ai-blender install   # AI 에이전트 설치 + 로컬 런타임 저장
-npx github:wonseokjung/connect-ai-blender demo      # 로고 숏을 빠른 초안으로 렌더
+npx --allow-git=root github:wonseokjung/connect-ai-blender install   # AI 에이전트 설치 + 로컬 런타임 저장
+npx --allow-git=root github:wonseokjung/connect-ai-blender demo      # 로고 숏을 빠른 초안으로 렌더
 ```
+
+GitHub에서 바로 내려받는 명령이라 [Git](https://git-scm.com)이 깔려 있어야 해요.
 
 숏 하나는 레시피 목록이에요. 한 줄을 바꾸면 장면의 그 부분만 바뀝니다.
 
@@ -44,21 +46,21 @@ npx github:wonseokjung/connect-ai-blender demo      # 로고 숏을 빠른 초�
 | <img src="examples/04-pocket-watch/preview.jpg" width="260" alt="앤티크 회중시계"> | 우리 시계 가게 고급 제품 영상 만들어 줘. 검은 받침대 위에 세워 둔 앤티크 회중시계, 금빛 테두리 조명, 카메라가 천천히 옆으로 돌고, 케이스 위로 은은한 빛이 지나가게. | Poly Haven [Vintage Pocket Watch](https://polyhaven.com/a/vintage_pocket_watch), Tal Swicegood(CC0, 한 번 받기) |
 
 ```bash
-npx github:wonseokjung/connect-ai-blender examples                          # 예제 4개, 문장과 출처
-npx github:wonseokjung/connect-ai-blender find "비 오는 밤 우리 카페 간판"      # 우리 예제 · 도서관 · GitHub 에서 순위
-npx github:wonseokjung/connect-ai-blender example night-shop --copy my-shop  # 내 것으로: my-shop/shot.json 의 "sign" 을 바꾸기
-npx github:wonseokjung/connect-ai-blender validate my-shop                  # Blender 없이 0.1초 사전 검사
-npx github:wonseokjung/connect-ai-blender render my-shop --draft            # 절반 크기로 빠르게
-npx github:wonseokjung/connect-ai-blender render my-shop                    # 16:9 최종 + 검사 + mp4
-npx github:wonseokjung/connect-ai-blender render my-shop --9x16             # 같은 숏을 1080x1920 쇼츠로
-npx github:wonseokjung/connect-ai-blender example logo-film --video logo.mp4 # 키트 예제를 그대로 영상으로
+npx --allow-git=root github:wonseokjung/connect-ai-blender examples                          # 예제 4개, 문장과 출처
+npx --allow-git=root github:wonseokjung/connect-ai-blender find "비 오는 밤 우리 카페 간판"      # 우리 예제 · 도서관 · GitHub 에서 순위
+npx --allow-git=root github:wonseokjung/connect-ai-blender example night-shop --copy my-shop  # 내 것으로: my-shop/shot.json 의 "sign" 을 바꾸기
+npx --allow-git=root github:wonseokjung/connect-ai-blender validate my-shop                  # Blender 없이 0.1초 사전 검사
+npx --allow-git=root github:wonseokjung/connect-ai-blender render my-shop --draft            # 절반 크기로 빠르게
+npx --allow-git=root github:wonseokjung/connect-ai-blender render my-shop                    # 16:9 최종 + 검사 + mp4
+npx --allow-git=root github:wonseokjung/connect-ai-blender render my-shop --9x16             # 같은 숏을 1080x1920 쇼츠로
+npx --allow-git=root github:wonseokjung/connect-ai-blender example logo-film --video logo.mp4 # 키트 예제를 그대로 영상으로
 ```
 
-코딩 에이전트(Claude Code, Codex, Antigravity, Cursor, Gemini CLI)와 함께: `npx github:wonseokjung/connect-ai-blender install` 하고 새 대화에서 문장을 말하면 돼요. 설치 시 키트를 `~/.connect-ai/connect-ai-blender/<version>/` 에 영구 복사해 두므로 npm 임시 캐시가 비워져도 끊기지 않아요. 에이전트도 같은 순서로 일해요: 찾기, 바탕 고르기(이유 한 줄), 만들기, 검증, 초안, 16:9 · 9:16 영상, 검사, 출처.
+코딩 에이전트(Claude Code, Codex, Antigravity, Cursor, Gemini CLI)와 함께: `npx --allow-git=root github:wonseokjung/connect-ai-blender install` 하고 새 대화에서 문장을 말하면 돼요. 설치 시 키트를 `~/.connect-ai/connect-ai-blender/<version>/` 에 영구 복사해 두므로 npm 임시 캐시가 비워져도 끊기지 않아요. 에이전트도 같은 순서로 일해요: 찾기, 바탕 고르기(이유 한 줄), 만들기, 검증, 초안, 16:9 · 9:16 영상, 검사, 출처.
 
 ## 커뮤니티 도서관
 
-`npx github:wonseokjung/connect-ai-blender library` 는 Blender 작품 122개를 보여 줘요. 작품마다 저장소, 라이선스(GitHub 표시가 아니라 라이선스 본문을 읽은 값), 쓸 수 있는 방법(레인)이 있어요. 확인했지만 뺀 117개도 이유와 함께 [catalog/rejected.json](catalog/rejected.json) 에 있어요(가장 많은 이유: 출처 표시가 필요한 CC BY 에셋, 라이선스 없음).
+`npx --allow-git=root github:wonseokjung/connect-ai-blender library` 는 Blender 작품 122개를 보여 줘요. 작품마다 저장소, 라이선스(GitHub 표시가 아니라 라이선스 본문을 읽은 값), 쓸 수 있는 방법(레인)이 있어요. 확인했지만 뺀 117개도 이유와 함께 [catalog/rejected.json](catalog/rejected.json) 에 있어요(가장 많은 이유: 출처 표시가 필요한 CC BY 에셋, 라이선스 없음).
 
 | 레인 | 개수 | 할 수 있는 것 |
 |---|---|---|
@@ -122,11 +124,11 @@ node bin/cli.mjs render my-intro --draft     # 절반 크기, 프레임당 몇 �
 node bin/cli.mjs render my-intro             # 최종 + 검사 + mp4
 ```
 
-코딩 에이전트(Claude Code, Codex, Antigravity, Cursor, Gemini CLI)와 쓰려면 `npx github:wonseokjung/connect-ai-blender install` 을 하고, "내 채널 3D 로고 인트로 만들어 줘" 또는 "내 영상에 금색 3D 물체를 내 뒤에 넣어 줘" 라고 부탁하세요.
+코딩 에이전트(Claude Code, Codex, Antigravity, Cursor, Gemini CLI)와 쓰려면 `npx --allow-git=root github:wonseokjung/connect-ai-blender install` 을 하고, "내 채널 3D 로고 인트로 만들어 줘" 또는 "내 영상에 금색 3D 물체를 내 뒤에 넣어 줘" 라고 부탁하세요.
 
 ## 카탈로그
 
-`npx github:wonseokjung/connect-ai-blender catalog` 로 전부 볼 수 있어요. 레시피마다 `catalog/<종류>/shot.json` 예제가 있고, [라이브 카탈로그 페이지](https://wonseokjung.github.io/connect-ai-blender/)의 클립은 그 예제를 그대로 렌더한 것입니다.
+`npx --allow-git=root github:wonseokjung/connect-ai-blender catalog` 로 전부 볼 수 있어요. 레시피마다 `catalog/<종류>/shot.json` 예제가 있고, [라이브 카탈로그 페이지](https://wonseokjung.github.io/connect-ai-blender/)의 클립은 그 예제를 그대로 렌더한 것입니다.
 
 | 가족 | 수 | 레시피 |
 |---|---|---|
@@ -155,8 +157,8 @@ node bin/cli.mjs render my-intro             # 최종 + 검사 + mp4
 ## 내가 가진 파일
 
 ```bash
-npx github:wonseokjung/connect-ai-blender assets model chair --library ~/my-3d-library
-npx github:wonseokjung/connect-ai-blender assets hdri studio
+npx --allow-git=root github:wonseokjung/connect-ai-blender assets model chair --library ~/my-3d-library
+npx --allow-git=root github:wonseokjung/connect-ai-blender assets hdri studio
 ```
 
 도서관의 `index.json`(이름, 종류, 라이선스, 경로)을 읽거나 폴더를 그냥 훑어요. 기본으로는 출처 표기가 필요 없는 파일(CC0, 퍼블릭 도메인, 내 것)만 보여 주고, `--any` 를 붙이면 나머지도 보여 줍니다. 아무것도 내려받지 않아요. 예제가 전부 돌도록 [Poly Haven](https://polyhaven.com) 의 작은 CC0 파일 3개가 `assets/cc0/` 에 들어 있습니다.
@@ -207,15 +209,15 @@ npx github:wonseokjung/connect-ai-blender assets hdri studio
 
 ## 열려 있는 Blender 와 (MCP)
 
-키트는 뒤에서 렌더하고, 열어 둔 Blender 는 건드리지 않습니다. 숏을 눈으로 보고 싶고 [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) 를 쓰고 있다면, `npx github:wonseokjung/connect-ai-blender live my-intro` 가 같은 숏을 열린 장면에 짓는 파이썬을 출력해요. 에이전트가 MCP 의 코드 실행 도구로 보내면 됩니다.
+키트는 뒤에서 렌더하고, 열어 둔 Blender 는 건드리지 않습니다. 숏을 눈으로 보고 싶고 [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) 를 쓰고 있다면, `npx --allow-git=root github:wonseokjung/connect-ai-blender live my-intro` 가 같은 숏을 열린 장면에 짓는 파이썬을 출력해요. 에이전트가 MCP 의 코드 실행 도구로 보내면 됩니다.
 
 새 장면을 짓는 대신 완성된 세계 안에서 놀고 싶다면 먼저 만든 저장소 [blender-mcp-vibecoding](https://github.com/wonseokjung/blender-mcp-vibecoding) 을 보세요. 완성 장면 6개, 실습 프롬프트, 매일 자동 렌더가 들어 있습니다.
 
 ## 장면을 다른 곳으로
 
 ```bash
-npx github:wonseokjung/connect-ai-blender export my-intro --blend     # out/my-intro.glb + out/my-intro.blend
-npx github:wonseokjung/connect-ai-blender render my-shot --layer      # 편집 프로그램용 투명 ProRes 4444 .mov (투명 숏)
+npx --allow-git=root github:wonseokjung/connect-ai-blender export my-intro --blend     # out/my-intro.glb + out/my-intro.blend
+npx --allow-git=root github:wonseokjung/connect-ai-blender render my-shot --layer      # 편집 프로그램용 투명 ProRes 4444 .mov (투명 숏)
 ```
 
 `.glb` 는 웹 페이지, three.js, AR 뷰어에서 열려요. 모양, 단순한 재질, 카메라, 키프레임 움직임은 따라가고, 절차적 셰이더와 조명은 따라가지 않습니다. `.blend` 는 Blender 에서 열어 손으로 이어 갈 수 있어요.
@@ -233,11 +235,11 @@ npx github:wonseokjung/connect-ai-blender render my-shot --layer      # 편집 �
 <!-- team:start -->
 ## CONNECT AI LAB의 AI 에이전트들 · ELDO 브라우저
 
-AI 에이전트를 오픈소스로 하나씩 만들고 있어요. 에이전트가 모이면 팀이 되고, 팀이 모이면 AI 기업이 돼요. 필요한 에이전트부터 데려가 쓰거나, [ELDO 브라우저](https://eldobrowser.com)와 [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo)로 ELDO 세트 14개를 한 번에 설치할 수 있어요(Blender AI 에이전트는 아직 세트 밖) (`npx github:wonseokjung/eldo`).
+AI 에이전트를 오픈소스로 하나씩 만들고 있어요. 에이전트가 모이면 팀이 되고, 팀이 모이면 AI 기업이 돼요. 필요한 에이전트부터 데려가 쓰거나, [ELDO 브라우저](https://eldobrowser.com)와 [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo)로 ELDO 세트 14개를 한 번에 설치할 수 있어요(Blender AI 에이전트는 아직 세트 밖) (`npx --allow-git=root github:wonseokjung/eldo`).
 
 <table>
 <tr><td width="34%" valign="top"><b>ELDO 브라우저 · 통합 허브</b><br><a href="https://eldobrowser.com"><code>eldobrowser.com</code></a> · <a href="https://github.com/wonseokjung/eldo"><code>eldo</code></a></td><td valign="top">AI 에이전트가 일하는 무료 브라우저(macOS 공증 · Windows). 로그인은 한 번, 실행은 AI 에이전트가 맡고 결제와 인증은 대표님께 넘겨요.</td></tr>
-<tr><td width="34%" valign="top"><b>AI 자율 회사 본사</b><br><a href="https://github.com/wonseokjung/connect-ai-autonomous-company"><code>connect-ai-autonomous-company</code></a></td><td valign="top">삶과 AI 에이전트, 오토메이션, ELDO 브라우저를 하나로 연결하는 로컬 AI 자율 회사 OS예요.</td></tr>
+<tr><td width="34%" valign="top"><b>AI 자율 회사 본사</b><br><code>connect-ai-autonomous-company</code></td><td valign="top">삶과 AI 에이전트, 오토메이션, ELDO 브라우저를 하나로 연결하는 로컬 AI 자율 회사 OS예요.</td></tr>
 <tr><td width="34%" valign="top"><b>개발 AI 에이전트</b><br><a href="https://github.com/wonseokjung/connect-ai-developer"><code>connect-ai-developer</code></a></td><td valign="top">한 문장 주면 가입, DB, 테스트 결제까지 붙은 서비스를 만들고 GitHub와 배포까지 연결해요.</td></tr>
 <tr><td width="34%" valign="top"><b>세무회계 AI 에이전트</b><br><a href="https://github.com/wonseokjung/connect-ai-accountant"><code>connect-ai-accountant</code></a></td><td valign="top">홈택스, 카드, 통장, 메일 영수증을 모아 월 비용표와 세무사님께 드릴 폴더를 만들어요.</td></tr>
 <tr><td width="34%" valign="top"><b>마케팅 AI 에이전트</b><br><a href="https://github.com/wonseokjung/connect-ai-marketer"><code>connect-ai-marketer</code></a></td><td valign="top">내 브라우저에서 24시간 댓글, 리스닝, 유튜브 업로드 마무리를 맡는 마케팅 AI 에이전트예요.</td></tr>
